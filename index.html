@@ -4,308 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Портфолио Weisennix</title>
-<meta name="claude:search" content="Личное портфолио специалиста по автоматизации и ИИ-агентам. Два демонстрационных проекта: Telegram-бот для записи клиентов в барбершоп (Make, Gemini, Google Sheets) и обработка заявок с сайта (n8n, Gemini, Telegram). Схемы сценариев, примеры сообщений, ссылки на живые демо. Похоже на кейсы фрилансера по no-code автоматизации.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600&display=swap">
+<meta name="claude:search" content="Портфолио специалиста по автоматизации в Make и n8n. Два демонстрационных проекта: Telegram-бот для записи клиентов и обработка заявок с сайта. Строгая одноколоночная страница в стиле резюме: описание, схема, результаты тестов, ссылки на демо и контакты.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-  /* Макет: одна колонка, каждый кейс как холст автоматизации: точечная сетка, узлы и связи между ними. */
   :root {
-    --bg: #eef1f4;
-    --dots: #c9d1d9;
-    --surface: #ffffff;
-    --ink: #14202b;
-    --muted: #556270;
-    --line: #d3dae1;
-    --line-strong: #8a97a4;
-    --accent: #0b7a75;
-    --accent-soft: #dff1ef;
-    --accent-ink: #ffffff;
-    --bubble-in: #e6ebf0;
-    --bubble-out: #dff1ef;
-    --font-display: "Unbounded", "Inter", system-ui, sans-serif;
-    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --bg: #ffffff;
+    --ink: #17191c;
+    --muted: #5b6168;
+    --rule: #d9dcdf;
+    --link: #1d3f6e;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0e151b;
-      --dots: #1f2b35;
-      --surface: #151e26;
-      --ink: #e7edf2;
-      --muted: #9aa8b5;
-      --line: #263441;
-      --line-strong: #5d6e7d;
-      --accent: #4fd1c5;
-      --accent-soft: #123532;
-      --accent-ink: #06201e;
-      --bubble-in: #1f2b35;
-      --bubble-out: #123532;
-      color-scheme: dark;
+      --bg: #141618; --ink: #e8eaec; --muted: #9aa1a8; --rule: #2e3236; --link: #8fb4e6; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0e151b;
-    --dots: #1f2b35;
-    --surface: #151e26;
-    --ink: #e7edf2;
-    --muted: #9aa8b5;
-    --line: #263441;
-    --line-strong: #5d6e7d;
-    --accent: #4fd1c5;
-    --accent-soft: #123532;
-    --accent-ink: #06201e;
-    --bubble-in: #1f2b35;
-    --bubble-out: #123532;
-    color-scheme: dark;
+    --bg: #141618; --ink: #e8eaec; --muted: #9aa1a8; --rule: #2e3236; --link: #8fb4e6; color-scheme: dark;
   }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding-block: 28px 56px;
+    padding-block: 48px 72px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
-    background-color: var(--bg);
-    background-image: radial-gradient(var(--dots) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background: var(--bg);
     color: var(--ink);
-    font: 400 16px/1.6 var(--font-body);
+    font: 400 16px/1.65 var(--font);
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
-  h1, h2, h3, p, ul, ol { margin: 0; }
-  h1, h2, h3 { text-wrap: balance; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
-  .eyebrow { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  header { padding-bottom: 28px; border-bottom: 1px solid var(--ink); }
+  .name { font-size: 14px; font-weight: 600; letter-spacing: .02em; margin-bottom: 20px; }
+  h1 { font-size: clamp(1.5rem, 4.2vw, 2rem); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+  .lead { margin-top: 14px; color: var(--muted); max-width: 60ch; }
+  .tools { margin-top: 18px; font: 400 13px/1.6 var(--mono); color: var(--muted); }
+  .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
-  /* Шапка */
-  .hero { display: flex; flex-direction: column; gap: 22px; max-width: 760px; padding-top: 8px; }
-  .hero h1 { font: 600 clamp(1.55rem, 4.4vw, 2.5rem)/1.2 var(--font-display); letter-spacing: -.01em; }
-  .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
-  .badge { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; font: 500 13px/1.3 var(--font-body); background: var(--surface); }
-  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font: 600 15px/1 var(--font-body); text-decoration: none; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn:hover { filter: brightness(1.06); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-  .chips li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: 500 12.5px/1.5 var(--font-mono); }
+  section { padding-top: 40px; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 24px; }
+  h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  .case { padding-bottom: 36px; }
+  .case + .case { border-top: 1px solid var(--rule); padding-top: 32px; }
+  .meta { margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .case p.desc { margin-top: 14px; }
 
-  /* Кейс */
-  .case { display: flex; flex-direction: column; gap: 28px; }
-  .case-head { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-  .case-head h2 { font: 600 clamp(1.3rem, 3.2vw, 1.8rem)/1.25 var(--font-display); }
-  .case-head p { color: var(--muted); }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-width: 0; }
-  .panel h3 { font: 600 15px/1.4 var(--font-body); margin-bottom: 10px; }
+  h4 { margin: 26px 0 8px; font-size: 14px; font-weight: 600; }
+  ol.flow { padding-left: 1.4em; }
+  ol.flow li { padding-left: .2em; }
+  ul.plain { padding-left: 1.2em; }
+  li + li { margin-top: 4px; }
 
-  /* Схема сценария */
-  .flow { display: flex; gap: 24px; list-style: none; padding: 0; }
-  .node { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 10px; }
-  .node.ai { border-color: var(--accent); background: var(--accent-soft); }
-  .node .kind { font: 500 11px/1.3 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-  .node.ai .kind { color: var(--accent); }
-  .node b { font: 600 14.5px/1.35 var(--font-body); overflow-wrap: anywhere; }
-  .node small { font-size: 12.5px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
-  .node:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -17px; width: 10px; height: 10px; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); }
-  .flow-note { margin-top: 16px; color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+  .dialog { margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--rule); font-size: 15px; }
+  .dialog p + p { margin-top: 6px; }
+  .dialog b { font-weight: 600; }
+  .src { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .panel ul { padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
-  .panel p + p { margin-top: 8px; }
+  .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
 
-  /* Примеры сообщений */
-  .chat { display: flex; flex-direction: column; gap: 8px; }
-  .msg { max-width: 92%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
-  .msg.in { align-self: flex-start; background: var(--bubble-in); border-bottom-left-radius: 4px; }
-  .msg.out { align-self: flex-end; background: var(--bubble-out); border-bottom-right-radius: 4px; }
-  .caption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  dl.skills { display: grid; grid-template-columns: 180px 1fr; gap: 14px 24px; }
+  dl.skills dt { font-weight: 600; }
+  dl.skills dd { color: var(--muted); }
 
-  .demo { display: flex; flex-direction: column; gap: 14px; }
-  .demo .actions { gap: 10px; }
-  .demo p { color: var(--muted); font-size: 14.5px; }
+  .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+  .contact-row code { font: 400 15px/1.4 var(--mono); user-select: all; }
+  .copy { font: 500 14px/1 var(--font); color: var(--link); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
 
-  /* Умения и условия */
-  .section-title { font: 600 clamp(1.2rem, 3vw, 1.6rem)/1.3 var(--font-display); margin-bottom: 18px; }
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .grid2 .panel p { color: var(--muted); font-size: 15px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 
-  .contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .contact code { font: 500 15px/1.4 var(--font-mono); padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); user-select: all; }
-
-  footer { color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line-strong); padding-top: 18px; max-width: 70ch; }
-
-  @media (max-width: 880px) {
-    .flow { flex-direction: column; gap: 26px; }
-    .node:not(:last-child)::after { top: auto; bottom: -18px; right: auto; left: 50%; transform: translateX(-50%) rotate(135deg); }
-    .wrap { gap: 56px; }
+  @media (max-width: 560px) {
+    body { padding-block: 32px 56px; }
+    dl.skills { grid-template-columns: 1fr; gap: 2px; }
+    dl.skills dd { margin-bottom: 14px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
-
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-  <header class="hero">
-    <span class="eyebrow">Weisennix · автоматизация и ИИ-агенты</span>
-    <h1>Telegram-боты и автоматизации с ИИ для заявок и записи клиентов</h1>
-    <p class="lead">Собираю сценарии на Make и n8n. Клиент пишет боту или заполняет форму, ИИ разбирает обращение, данные попадают в таблицу, а менеджер получает готовую карточку в Telegram.</p>
-    <span class="badge">Демонстрационные проекты на тестовых данных</span>
-    <div class="actions">
-      <a class="btn primary" href="#case-barber">Смотреть кейсы</a>
-      <a class="btn" href="https://t.me/BarberErline_bot" target="_blank" rel="noopener">Попробовать бота</a>
-    </div>
-    <ul class="chips" aria-label="Инструменты">
-      <li>Make</li><li>n8n</li><li>Telegram Bot API</li><li>Gemini API</li><li>Google Sheets</li><li>JavaScript</li>
-    </ul>
+  <header>
+    <div class="name">Weisennix</div>
+    <h1>Автоматизация заявок и записи клиентов в Telegram</h1>
+    <p class="lead">Настраиваю сценарии в Make и n8n. Клиент пишет боту или заполняет форму, данные попадают в таблицу, а владелец получает готовое уведомление.</p>
+    <p class="tools">Make · n8n · Telegram Bot API · Gemini API · Google Sheets · JavaScript</p>
+    <p class="note">Проекты ниже демонстрационные и собраны на тестовых данных.</p>
   </header>
 
-  <!-- Кейс 1 -->
-  <section class="case" id="case-barber" aria-labelledby="t-barber">
-    <div class="case-head">
-      <span class="eyebrow">Кейс 1 · Make</span>
-      <h2 id="t-barber">ИИ-администратор барбершопа в Telegram</h2>
-      <p>Бот отвечает на вопросы о ценах и графике, собирает запись по шагам и не даёт записать двух клиентов на одно время.</p>
-    </div>
+  <section id="cases" aria-labelledby="h-cases">
+    <h2 id="h-cases">Проекты</h2>
 
-    <div class="panel">
-      <ol class="flow" aria-label="Схема сценария">
-        <li class="node"><span class="kind">Триггер</span><b>Сообщение клиента</b><small>Telegram</small></li>
-        <li class="node"><span class="kind">Данные</span><b>Память диалога</b><small>Data Store, отдельно на каждого клиента</small></li>
-        <li class="node ai"><span class="kind">ИИ</span><b>Gemini разбирает запрос</b><small>услуга, дата, время в формате JSON</small></li>
-        <li class="node"><span class="kind">Логика</span><b>Время свободно?</b><small>проверка занятого слота</small></li>
-        <li class="node"><span class="kind">Данные</span><b>Запись в таблицу</b><small>Google Sheets</small></li>
-        <li class="node"><span class="kind">Уведомление</span><b>Карточка администратору</b><small>Telegram</small></li>
+    <article class="case" id="case-barber">
+      <h3>Telegram-бот для записи клиентов в барбершоп</h3>
+      <p class="meta">Make, Gemini, Google Sheets</p>
+      <p class="desc">Бот отвечает на вопросы об услугах и ценах, по шагам собирает запись и не даёт записать двух клиентов на одно время. Администратор получает карточку записи, запись попадает в таблицу.</p>
+
+      <h4>Схема сценария</h4>
+      <ol class="flow">
+        <li>Сообщение клиента в Telegram.</li>
+        <li>Загрузка истории диалога из хранилища данных (отдельно для каждого клиента).</li>
+        <li>Gemini разбирает запрос и возвращает услугу, дату и время в формате JSON.</li>
+        <li>Проверка: время свободно или занято.</li>
+        <li>Запись в Google Sheets и ответ клиенту.</li>
+        <li>Карточка записи администратору в Telegram.</li>
       </ol>
-      <p class="flow-note">Если время занято, клиент получает сообщение и выбирает другое. Если ИИ не отвечает, клиенту уходит вежливый ответ, а администратор получает уведомление об ошибке.</p>
-    </div>
 
-    <div class="cols">
-      <div class="panel">
-        <h3>Что внутри</h3>
-        <ul>
-          <li>Бот помнит, что клиент уже сказал, и не переспрашивает одно и то же.</li>
-          <li>Дату «завтра» и время считает по календарю, ничего не выдумывает за клиента.</li>
-          <li>Записывает только на рабочие часы и только на будущее время.</li>
-          <li>Отвечает на стикеры и фото, а не молчит.</li>
-          <li>Сбои записи в память и в ИИ приходят администратору в Telegram.</li>
-        </ul>
+      <h4>Что реализовано</h4>
+      <ul class="plain">
+        <li>Бот помнит предыдущие сообщения и не переспрашивает уже сказанное.</li>
+        <li>Занятое время блокируется, клиент получает сообщение и выбирает другое.</li>
+        <li>Дата «завтра» считается по календарю, запись только на рабочие часы.</li>
+        <li>Стикеры и фото не вызывают ошибку, бот просит написать текстом.</li>
+        <li>Ошибки сценария приходят администратору в Telegram.</li>
+      </ul>
+
+      <h4>Пример диалога из теста</h4>
+      <div class="dialog">
+        <p><b>Клиент:</b> Хочу записаться на стрижку</p>
+        <p><b>Бот:</b> Здравствуйте! С удовольствием запишу вас на мужскую стрижку. Подскажите, на какую дату и время вам удобно?</p>
+        <p><b>Клиент:</b> 16:00</p>
+        <p><b>Бот:</b> К сожалению, 14.12.2026 в 16:00 уже занято. Пожалуйста, выберите другое время. Мы работаем ежедневно с 10:00 до 21:00.</p>
       </div>
-      <div class="panel">
-        <h3>Живой диалог из теста</h3>
-        <div class="chat" role="img" aria-label="Пример диалога: клиент пытается занять уже занятое время">
-          <div class="msg out">Хочу записаться на стрижку</div>
-          <div class="msg in">Здравствуйте! С удовольствием запишу вас на мужскую стрижку за 1500 рублей. Подскажите, на какую дату и время вы бы хотели записаться?</div>
-          <div class="msg out">15:00</div>
-          <div class="msg in">К сожалению, 14.12.2026 в 15:00 уже занято. Пожалуйста, выберите другое время — мы работаем ежедневно с 10:00 до 21:00.</div>
-        </div>
-        <p class="caption">Это запись реального теста с двух аккаунтов, цены и адрес в проекте придуманы для демо.</p>
+      <p class="src">Запись реального теста. Услуги и график в проекте придуманы для демонстрации.</p>
+
+      <div class="links">
+        <a href="https://t.me/BarberErline_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+        <a id="video-barber" href="#" target="_blank" rel="noopener" hidden>Видео</a>
       </div>
-    </div>
+    </article>
 
-    <div class="panel demo">
-      <h3>Демо</h3>
-      <p>Бот отвечает, пока включён сценарий в Make. Все записи попадают в тестовую таблицу.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://t.me/BarberErline_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
-        <a class="btn" id="video-barber" href="#" target="_blank" rel="noopener" hidden>Смотреть видео</a>
-      </div>
-    </div>
-  </section>
+    <article class="case" id="case-leads">
+      <h3>Обработка заявок с сайта</h3>
+      <p class="meta">n8n, Gemini, Google Sheets, Telegram</p>
+      <p class="desc">Форма принимает заявку, модель определяет тип обращения и срочность и составляет черновик ответа. Заявка записывается в таблицу, менеджер получает карточку в Telegram. Спам отбрасывается.</p>
 
-  <!-- Кейс 2 -->
-  <section class="case" id="case-leads" aria-labelledby="t-leads">
-    <div class="case-head">
-      <span class="eyebrow">Кейс 2 · n8n</span>
-      <h2 id="t-leads">ИИ-обработка заявок с сайта</h2>
-      <p>Форма принимает заявку, ИИ определяет тип и срочность, отсекает спам и пишет черновик ответа. Менеджер видит в Telegram готовую карточку.</p>
-    </div>
-
-    <div class="panel">
-      <ol class="flow" aria-label="Схема workflow">
-        <li class="node"><span class="kind">Триггер</span><b>Форма заявки</b><small>n8n Form</small></li>
-        <li class="node ai"><span class="kind">ИИ</span><b>Gemini анализирует</b><small>тип, приоритет, суть, черновик ответа; 3 повтора при сбое</small></li>
-        <li class="node"><span class="kind">Логика</span><b>Проверка ответа</b><small>JavaScript: допустимые значения</small></li>
-        <li class="node"><span class="kind">Логика</span><b>Это спам?</b><small>спам отбрасывается</small></li>
-        <li class="node"><span class="kind">Данные</span><b>Запись в CRM-таблицу</b><small>Google Sheets</small></li>
-        <li class="node"><span class="kind">Уведомление</span><b>Карточка менеджеру</b><small>Telegram</small></li>
+      <h4>Схема workflow</h4>
+      <ol class="flow">
+        <li>Форма заявки (Form Trigger).</li>
+        <li>Запрос к Gemini API: категория, приоритет, краткая суть, черновик ответа.</li>
+        <li>Проверка ответа на JavaScript: допустимые значения, иначе безопасные значения по умолчанию.</li>
+        <li>Условие: спам отбрасывается.</li>
+        <li>Запись в Google Sheets.</li>
+        <li>Карточка менеджеру в Telegram.</li>
       </ol>
-      <p class="flow-note">Если Gemini недоступен, заявка не теряется: она сохраняется с пометкой «разобрать вручную». Любая авария отдельно присылает уведомление через Error Workflow.</p>
-    </div>
 
-    <div class="cols">
-      <div class="panel">
-        <h3>Что внутри</h3>
-        <ul>
-          <li>Прямой вызов Gemini API через HTTP Request, ответ в строгом формате JSON.</li>
-          <li>Код на JavaScript проверяет ответ ИИ и подставляет безопасные значения.</li>
-          <li>Три категории (продажа, поддержка, сотрудничество) плюс спам, три уровня приоритета.</li>
-          <li>Отдельный workflow для ошибок с ссылкой на запуск.</li>
-        </ul>
-        <p class="caption">Проверено тремя тестовыми заявками: запрос на CRM с бюджетом (продажа, высокий приоритет), проблема со входом (поддержка), реклама с «скидкой 90%» (спам, отброшена).</p>
-      </div>
-      <div class="panel">
-        <h3>Карточка менеджеру (тестовая заявка)</h3>
-        <div class="chat" role="img" aria-label="Пример карточки в Telegram">
-          <div class="msg in">🔥 Новая заявка (sales, приоритет: high)
-👤 Анна (тест)
-📞 anna@example.com
-📝 Клиент запрашивает коммерческое предложение на CRM для отдела из 15 человек с бюджетом до 300 тысяч рублей и сроком запуска в январе.
+      <h4>Что реализовано</h4>
+      <ul class="plain">
+        <li>Три повторных попытки при сбое запроса к Gemini.</li>
+        <li>Если Gemini недоступен, заявка сохраняется с пометкой «разобрать вручную» и не теряется.</li>
+        <li>Категории: продажа, поддержка, сотрудничество, спам. Приоритеты: высокий, средний, низкий.</li>
+        <li>Отдельный workflow присылает в Telegram уведомление о любой аварии со ссылкой на запуск.</li>
+      </ul>
 
-💬 Черновик ответа:
-Здравствуйте, Анна! Спасибо за ваш запрос, мы готовы предложить подходящее решение…</div>
-        </div>
-      </div>
-    </div>
+      <h4>Результаты тестов</h4>
+      <p>Запрос на CRM с бюджетом определён как продажа с высоким приоритетом. Проблема со входом в аккаунт определена как поддержка. Рекламное сообщение определено как спам и отброшено без записи в таблицу.</p>
 
-    <div class="panel demo">
-      <h3>Демо</h3>
-      <p>Форма рабочая. Заявки попадают в тестовую таблицу, а уведомление приходит владельцу страницы. Пишите «ТЕСТ» в имени и не указывайте настоящие личные данные.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://weissennix.app.n8n.cloud/form/07332015-1d2a-4df0-a07b-d9983c13d492" target="_blank" rel="noopener">Открыть форму</a>
-        <a class="btn" id="video-leads" href="#" target="_blank" rel="noopener" hidden>Смотреть видео</a>
+      <h4>Пример карточки менеджеру</h4>
+      <div class="dialog">
+        <p>Новая заявка (sales, приоритет: high)<br>Имя: Denis<br>Контакт: test@example.com<br>Суть: клиент из интернет-магазина (8 человек) ищет CRM-систему с бюджетом до $3000 и сроком запуска до конца февраля, запрашивает коммерческое предложение.</p>
       </div>
-    </div>
+      <p class="src">Тестовая заявка.</p>
+
+      <div class="links">
+        <a href="https://weissennix.app.n8n.cloud/form/07332015-1d2a-4df0-a07b-d9983c13d492" target="_blank" rel="noopener">Открыть форму</a>
+        <a id="video-leads" href="#" target="_blank" rel="noopener" hidden>Видео</a>
+      </div>
+      <p class="src">Форма рабочая. Для проверки укажите в имени «ТЕСТ» и не вводите настоящие личные данные.</p>
+    </article>
   </section>
 
-  <!-- Что умею -->
-  <section aria-labelledby="t-skills">
-    <h2 class="section-title" id="t-skills">Что я делаю</h2>
-    <div class="grid2">
-      <div class="panel"><h3>Сценарии и интеграции</h3><p>Make и n8n: триггеры, ветвления, хранилища данных, вебхуки, HTTP-запросы, работа с JSON и таблицами.</p></div>
-      <div class="panel"><h3>ИИ в процессах</h3><p>Промпты с базой знаний, ответ модели в формате JSON, проверка ответа, запасной путь на случай сбоя.</p></div>
-      <div class="panel"><h3>Надёжность</h3><p>Повторные попытки, уведомления об ошибках, защита от двойной записи, проверка живыми заявками до сдачи.</p></div>
-      <div class="panel"><h3>Результат для заказчика</h3><p>Рабочий сценарий, схема процесса и короткая инструкция, как им пользоваться.</p></div>
-    </div>
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Что я делаю</h2>
+    <dl class="skills">
+      <dt>Сценарии и интеграции</dt>
+      <dd>Make и n8n: триггеры, ветвления, хранилища данных, HTTP-запросы, работа с JSON и таблицами.</dd>
+      <dt>Языковые модели в процессах</dt>
+      <dd>Запросы с инструкцией и базой знаний, ответ в строгом формате, проверка ответа, запасной путь при сбое.</dd>
+      <dt>Надёжность</dt>
+      <dd>Повторные попытки, уведомления об ошибках, защита от двойной записи, проверка на живых запросах.</dd>
+      <dt>Сдача работы</dt>
+      <dd>Рабочий сценарий, схема процесса и короткая инструкция по использованию.</dd>
+    </dl>
   </section>
 
-  <section class="contact" id="contact" hidden aria-labelledby="t-contact">
-    <h2 class="section-title" id="t-contact">Связаться</h2>
-    <div class="row">
-      <a class="btn primary" id="contact-tg" href="#" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
+  <section id="contact" hidden aria-labelledby="h-contact">
+    <h2 id="h-contact">Контакты</h2>
+    <div class="contact-row">
+      <a id="contact-tg" href="#" target="_blank" rel="noopener" hidden>Telegram</a>
       <code id="contact-mail" hidden></code>
-      <button class="btn" id="copy-mail" type="button" hidden>Скопировать почту</button>
+      <button class="copy" id="copy-mail" type="button" hidden>Скопировать почту</button>
     </div>
   </section>
 
-  <footer>Все проекты на этой странице демонстрационные и собраны на тестовых данных. Страница пополняется по мере появления новых кейсов.</footer>
+  <footer>Все проекты на этой странице демонстрационные и собраны на тестовых данных.</footer>
 </div>
 
 <script>
-  // Заполните и опубликуйте заново: пустые значения скрывают соответствующие кнопки.
-  var CONFIG = { telegram: "wasserdracheQ", email: "kassierringe17@gmail.com", videoBarber: "https://drive.google.com/drive/folders/10VCT1fjNPV6uo0-gSfG5FGzWkL6KaGjl?usp=share_link", videoLeads: "https://drive.google.com/drive/folders/10VCT1fjNPV6uo0-gSfG5FGzWkL6KaGjl?usp=share_link" };
+  var CONFIG = {
+    telegram: "wasserdracheQ",
+    email: "kassierringe17@gmail.com",
+    videoBarber: "https://drive.google.com/drive/folders/10VCT1fjNPV6uo0-gSfG5FGzWkL6KaGjl?usp=share_link",
+    videoLeads: "https://drive.google.com/drive/folders/10VCT1fjNPV6uo0-gSfG5FGzWkL6KaGjl?usp=share_link"
+  };
 
   function setLink(id, url) {
     var el = document.getElementById(id);
     if (el && url) { el.href = url; el.hidden = false; }
   }
+  function selectText(el) {
+    try {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+
   setLink("video-barber", CONFIG.videoBarber);
   setLink("video-leads", CONFIG.videoLeads);
 
   var hasContact = false;
   if (CONFIG.telegram) {
+    var tg = document.getElementById("contact-tg");
+    tg.textContent = "Telegram @" + CONFIG.telegram.replace(/^@/, "");
     setLink("contact-tg", "https://t.me/" + CONFIG.telegram.replace(/^@/, ""));
     hasContact = true;
   }
@@ -315,21 +242,13 @@
     var copy = document.getElementById("copy-mail");
     copy.hidden = false;
     copy.addEventListener("click", function () {
-      var done = function () { copy.textContent = "Скопировано"; };
       try {
-        navigator.clipboard.writeText(CONFIG.email).then(done, function () {
-          var r = document.createRange(); r.selectNodeContents(mail);
-          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        });
-      } catch (e) {
-        var r = document.createRange(); r.selectNodeContents(mail);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      }
+        navigator.clipboard.writeText(CONFIG.email).then(function () { copy.textContent = "Скопировано"; }, function () { selectText(mail); });
+      } catch (e) { selectText(mail); }
     });
     hasContact = true;
   }
   if (hasContact) document.getElementById("contact").hidden = false;
 </script>
-
 </body>
 </html>
